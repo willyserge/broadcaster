@@ -6,8 +6,8 @@
   "scripts": {
     "test": "mocha --require @babel/register server/test --exit",
     "coverage": "nyc npm test && nyc report --reporter=text-lcov | coveralls",
-    "build": "babel server -d dist",
-    "start": "npm run build && nodemon dist/index.js",
+    "build": "node init && babel server -d dist",
+    "start": "node init && npm run build && nodemon dist/index.js",
     "serve": "node dist/index.js",
     "lint": "eslint **/*.js --ignore-pattern node_modules/"
   },
@@ -47,7 +47,7 @@
     "dotenv": "^8.2.0",
     "express": "^4.17.1",
     "express-async-errors": "^3.1.1",
-    "jsonwebtoken": "^8.5.1",
+    "jsonwebtoken": "^9.0.0",
     "lodash": "^4.17.15",
     "path": "^0.12.7",
     "pg": "^7.14.0"
