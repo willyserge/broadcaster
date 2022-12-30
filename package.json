@@ -6,8 +6,8 @@
   "scripts": {
     "test": "mocha --require @babel/register server/test --exit",
     "coverage": "nyc npm test && nyc report --reporter=text-lcov | coveralls",
-    "build": "babel server -d dist",
-    "start": "npm run build && nodemon dist/index.js",
+    "build": "node init && babel server -d dist",
+    "start": "node init && npm run build && nodemon dist/index.js",
     "serve": "node dist/index.js",
     "lint": "eslint **/*.js --ignore-pattern node_modules/"
   },
@@ -37,7 +37,7 @@
     "eslint": "^6.7.1",
     "eslint-config-airbnb-base": "^14.0.0",
     "eslint-plugin-import": "^2.18.2",
-    "mocha": "^6.2.2",
+    "mocha": "^10.2.0",
     "nyc": "^14.1.1"
   },
   "dependencies": {
